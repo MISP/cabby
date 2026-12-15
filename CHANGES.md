@@ -1,14 +1,34 @@
 # Changelog
 
-## 0.1.24 (unreleased)
+## 1.1.0 (unreleased)
+
+- Support Python 3.11 to 3.15. The package declares
+  `Requires-Python: >=3.11,<3.16`, so pip can now install it on Python 3.13,
+  3.14 and 3.15.
+- Require `misp-libtaxii` 1.3.0 or later, the libtaxii release for the same
+  Pythons.
+- Raise each dependency's minimum to its latest release: `colorlog>=6.12.0`,
+  `furl>=2.1.4`, `lxml>=6.2.1`, `python-dateutil>=4.0.0` and
+  `requests>=2.34.2`. On PyPy the lxml minimum is 6.1.3, because lxml 6.2.1
+  can abort there in the TAXII 1 XML tests.
+- Move all package metadata to `pyproject.toml`. The commands (`taxii-21` and
+  the TAXII 1.x commands) and `cabby.__version__` are unchanged.
+- Remove the `docs` extra: the documentation tools are no longer part of the
+  published package.
+- For contributors: `uv sync` sets up a development environment from the
+  committed `uv.lock`, and tox 4.22 or newer runs the tests, flake8 and the
+  packaging check. `setup.cfg` and the requirements files are removed, and
+  flake8 reads its settings from `.flake8`.
+
+## 1.0.0 (2026-11-23)
 
 - Use the MISP-maintained `misp-libtaxii` distribution for TAXII 1.0 and 1.1.
 - Use `misp-cabby` as the PyPI distribution name. Python imports and CLI names stay the same.
 - Add TAXII 2.1 Core and Collections support through `cabby.Client` and
   the `taxii-21` command. The existing factory keeps its TAXII 1.1 default.
 - Allow HTTPS authentication with certificates for taxii-proxy
-- Support Python 3.12 to 3.15 and fix TLS connections that use encrypted client keys.
-- Drop support for end-of-life Python releases. Supported versions are 3.11 to 3.15.
+- Support Python 3.12 and fix TLS connections that use encrypted client keys.
+- Drop support for end-of-life Python releases. Supported versions are 3.11 and 3.12.
 
 ## 0.1.23 (2020-11-18)
 
