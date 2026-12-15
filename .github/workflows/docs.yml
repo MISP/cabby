@@ -17,15 +17,16 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           version: '0.13.6'
-      - name: Prepare libtaxii for the docs build
-        run: bash .github/scripts/prepare-libtaxii.sh
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
         with:
           version: '1.9.38'
           tinytex: false
+      # Sphinx 9.2 needs Python 3.13 or later.
+      - name: Install the documentation tools from the lock
+        run: uv sync --locked --python 3.15 --no-dev --group docs
       - name: Build HTML documentation
-        run: uv run --python 3.12 --extra docs make -C docs html
+        run: uv run --no-sync make -C docs html
       - name: Check links and anchors in the rendered book
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
