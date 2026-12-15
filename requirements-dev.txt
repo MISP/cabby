@@ -1,9 +1,0 @@
--r requirements.txt
-responses
-pytest>=4.6
-pytest-cov
-zest.releaser
-flake8
-werkzeug
-cryptography
-trustme

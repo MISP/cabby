@@ -5,7 +5,7 @@ a Python TAXII client originally developed by [EclecticIQ](https://www.eclectici
 
 [Source](https://github.com/MISP/cabby) · [Documentation](https://misp.github.io/cabby/) · [misp-cabby on PyPI](https://pypi.org/project/misp-cabby/)
 
-[![Build status](https://github.com/MISP/cabby/actions/workflows/tox.yml/badge.svg)](https://github.com/MISP/cabby/actions/workflows/tox.yml)
+[![Build status](https://github.com/MISP/cabby/actions/workflows/ci.yml/badge.svg)](https://github.com/MISP/cabby/actions/workflows/ci.yml)
 [![Coverage status](https://coveralls.io/repos/eclecticiq/cabby/badge.svg)](https://coveralls.io/r/eclecticiq/cabby)
 [![Documentation status](https://github.com/MISP/cabby/actions/workflows/docs.yml/badge.svg)](https://github.com/MISP/cabby/actions/workflows/docs.yml)
 [![Requirements status](https://requires.io/github/eclecticiq/cabby/requirements.svg?branch=master)](https://requires.io/github/eclecticiq/cabby/requirements/?branch=master)

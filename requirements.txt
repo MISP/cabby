@@ -1,6 +1,0 @@
-misp-libtaxii>=1.1.120
-colorlog
-lxml
-python-dateutil
-furl>=0.4.7
-requests>=2.7.0

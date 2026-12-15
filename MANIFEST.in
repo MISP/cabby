@@ -1,7 +1,6 @@
 include LICENSE.md
 include CHANGES.md
 include README.md
-include requirements.txt
 include docs/*.qmd docs/_quarto.yml docs/Makefile
 include docs/assets/*.png docs/assets/*.scss
 include docs/_api/*.md docs/_api/conf.py
