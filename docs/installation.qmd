@@ -1,6 +1,6 @@
 # Installation guide
 
-Cabby supports Python 3.11 and 3.12. The commands below use Python 3.12.
+Cabby supports Python 3.11 to 3.15. The commands below use Python 3.12.
 The MISP fork's distribution name is `misp-cabby`. Python code imports
 `cabby`, and the command-line tools use their existing `taxii-*` names.
 Installing Cabby also installs `misp-libtaxii` (1.1.120 or later) for
@@ -47,7 +47,7 @@ a new terminal. Use `taxii-21 --help` for the TAXII 2.1 command (see [TAXII 2.1 
 ## Use Cabby in a Python project
 
 From a uv project with a compatible Python requirement (for example,
-`requires-python = ">=3.11,<3.13"`), add the MISP fork and verify the import:
+`requires-python = ">=3.11,<3.16"`), add the MISP fork and verify the import:
 
 ```sh
 uv add misp-cabby
@@ -59,7 +59,7 @@ in `uv.lock`.
 
 ## Install with pip
 
-With a Python 3.11 or 3.12 virtual environment active, run
+With a Python 3.11 to 3.15 virtual environment active, run
 `python -m pip install misp-cabby`.
 
 ## Switch from the original distribution
