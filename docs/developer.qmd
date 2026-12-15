@@ -19,13 +19,16 @@ The Cabby repository has the following layout:
 ## Develop with uv
 
 Install uv as described in the [installation](installation.qmd) guide. From the repository
-root, create a virtual environment and install Cabby in editable mode with its
-development dependencies:
+root, `uv sync` creates `.venv` with Cabby in editable mode and the development
+tools (pytest and the TLS test tools, flake8, Sphinx and tox) at the versions
+pinned in `uv.lock`:
 
 ```sh
-uv venv --python 3.12
-uv pip install -r requirements-dev.txt -e .
+uv sync --python 3.15
 ```
+
+Sphinx needs Python 3.13 or newer, so on Python 3.11 and 3.12 the environment
+has no documentation tools.
 
 Activate the environment before running the tests or CLI commands. In a POSIX
 shell, run `. .venv/bin/activate`. In PowerShell, run
@@ -41,31 +44,36 @@ python -m flake8
 taxii-discovery --help
 ```
 
-To run the existing tox environments, use `uvx --python 3.12 --with tox-uv tox -e py312,flake8`.
+Run `tox` in the activated environment for the tests on Python 3.11 to 3.15,
+flake8 and the packaging check (build, then `twine check --strict`).
+`tox -e py315` runs a single environment.
 
 To test a change to [MISP/libtaxii](https://github.com/MISP/libtaxii) together
-with Cabby, check out that repository as `../libtaxii`. From a fresh Cabby
-virtual environment, install both checkouts in the same operation and run the
-client tests.
+with Cabby, check out that repository as `../libtaxii`. In the activated
+environment, install that checkout in place of the locked libtaxii and run the
+client tests:
 
 ```sh
-uv pip install -r requirements-dev.txt -e ../libtaxii -e .
+uv pip install -e ../libtaxii
 python -m pytest tests/test_client10.py tests/test_client11.py tests/test_client21.py
 ```
+
+`uv sync` and `uv run` put the locked libtaxii back.
 
 ## Generating the documentation
 
 The site uses the [MISP book](https://github.com/MISP/misp-book) template.
 Install [Quarto 1.9.38](https://quarto.org/docs/get-started/), uv, and Make. Then
-run the following from the repository root. The docs extra provides autodoc,
-which generates the API chapter from Cabby's Python docstrings.
+run the following from the repository root. The docs dependency group provides
+autodoc, which generates the API chapter from Cabby's Python docstrings. It
+needs Python 3.13 or newer.
 
 ```sh
-uv run --python 3.12 --extra docs make -C docs html
+uv run --python 3.15 make -C docs html
 ```
 
 Open `docs/_book/index.html` to browse the result, or use
-`uv run --python 3.12 --extra docs make -C docs preview` while editing.
+`uv run --python 3.15 make -C docs preview` while editing.
 
 The Documentation workflow checks the site on pull requests and publishes it
 to [GitHub Pages](https://misp.github.io/cabby/) on pushes to `master`. For
@@ -88,12 +96,13 @@ values so PyPI can identify the release job.
 | Workflow filename | `publish.yml` |
 | Environment name | `pypi` |
 
-1. Set the new version in `cabby/_version.py`, update `CHANGES.md`, and merge
-   those changes into `master`.
+1. Set the new version in `cabby/_version.py`, date its section in
+   `CHANGES.md`, and merge those changes into `master`.
 2. Publish a [GitHub Release](https://github.com/MISP/cabby/releases/new)
-   for that commit. Use the package version as the tag, for example `0.1.24`.
+   for that commit. Use the package version as the tag, for example `1.1.0`.
 3. Check the **Publish to PyPI** workflow. It builds and validates the wheel
-   and source distribution, checks the tag against the built version, and
+   and source distribution, checks that the wheel installs and runs with its
+   dependencies from PyPI, checks the tag against the built version, and
    uses the `pypi` environment to obtain a short-lived publishing token.
    Both files appear on the [misp-cabby project page](https://pypi.org/project/misp-cabby/).
 
